@@ -33,6 +33,7 @@
 
 html, body {
     font-family: source-sans-3-norm, roboto-norm, sans-serif;
+    color-scheme:dark;
 }
 
 h1:focus {
