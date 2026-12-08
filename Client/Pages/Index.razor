@@ -1,7 +1,59 @@
 ﻿@page "/"
 
-<PageTitle>Index</PageTitle>
 
-<h1>Hello, world!</h1>
+<HeadContent>
+    <PageTitle>Convergence Corp!</PageTitle>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png"/>
+    <link rel="canonical" href="https://convergencecorp.net"/>
+    <meta name="description" content="Convergence Corp!" />
+    <meta property="og:title" content="Convergence Corp!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://convergencecorp.net" />
+    <meta property="og:image" content="https://convergencecorp.net/favicon/android-chrome-512x512.png" />
+    <meta property="og:description" content="Convergence Corp! A website for all things Convergences in Guild Wars 2!" />
+    <meta property="og:site_name" content="Convergence Corp!" />
+</HeadContent>
 
-Welcome to your new app.
+<div class="d-flex gap-5 justify-content-evenly w-100" style="background-color:var(--primary-bg-color);">
+    <div>
+        <a href="https://discord.convergencecorp.net">Join the Discord! <img src="https://discord.com/api/guilds/1247627166733172818/widget.png" alt="discord button" /></a>
+        
+    </div>
+    <div class="time">@CurrentTime.ToLocalTime().ToString("dddd, h:mm tt")&nbsp;
+        @if(TimeZoneInfo.Local.IsDaylightSavingTime(DateTime.Now)){
+            <span>@TimeZoneInfo.Local.DaylightName!</span>
+        }
+        else
+        {
+            <span>@TimeZoneInfo.Local.StandardName!</span>
+        }
+    </div>
+</div>
+
+<div>
+    <h2>Public Convergences</h2>
+</div>
+
+
+
+
+
+@code{
+    DateTimeOffset CurrentTime = DateTimeOffset.UtcNow;
+
+    public void TimeElapse()
+    {
+        CurrentTime = DateTimeOffset.UtcNow;
+        InvokeAsync(StateHasChanged);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        while (true)
+        {
+            CurrentTime = DateTime.Now;
+            StateHasChanged();
+            await Task.Delay(1000);
+        }
+    }
+}

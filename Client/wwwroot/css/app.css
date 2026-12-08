@@ -1,7 +1,38 @@
 ﻿@import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Roboto:ital@0;1&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+
+:root {
+    --primary-brand-color: var(--bs-red-900);
+    --secondary-brand-color: var(--bs-red-950);
+    --primary-text-color:var(--bs-gray-200);
+    --secondary-text-color: var(--bs-red-600);
+    --primary-bg-color:var(--bs-black);
+    --secondary-bg-color:var(--bs-gray-975);
+}
+
+.roboto-norm {
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+.source-sans-3-norm {
+    font-family: "Source Sans 3", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.audiowide-regular {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
 
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: source-sans-3-norm, roboto-norm, sans-serif;
 }
 
 h1:focus {
@@ -9,7 +40,18 @@ h1:focus {
 }
 
 a, .btn-link {
-    color: #0071c1;
+    color:var(--primary-text-color);
+}
+
+.navbar {
+    border-bottom: 2px solid var(--primary-brand-color);
+}
+
+footer {
+    background-color:var(--secondary-brand-color);
+    color: darkgrey;
+    border-top: 2px solid var(--primary-brand-color);
+    padding-top:10px;
 }
 
 .btn-primary {
@@ -62,3 +104,8 @@ a, .btn-link {
     .blazor-error-boundary::after {
         content: "An error has occurred."
     }
+
+.time {
+    color:darkorange;
+    font-weight:bold;
+}
