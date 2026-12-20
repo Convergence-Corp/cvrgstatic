@@ -1,0 +1,53 @@
+﻿@page "/gw2/logging"
+
+
+<div class="d-flex flex-column text-center align-items-center">
+    <h1>Logging</h1>
+    <p class="alert theme-warning">Warning: Logging convergences creates large files, often over 30MB each.</p>
+    <p style="text-wrap:balance;">
+        Logging convergences with ArcDPS requires map logging. 
+        Unlike raids where it only captures when you're fighting the bosses, you log the whole map from the moment you enter the map.
+        Doing it this way combines the whole encounter into 1 file instead of being split into a file for each of the convergence boss phases.
+    </p>
+    <p>
+        To log a map in ArcDPS, simply add the MapID to the Logging section, and check the 'save map logs' checkbox.
+    </p>
+
+    <img src="/images/GW2/Logging/maplogging.png" style="max-width:100%;"/>
+
+    <p>The convergence Map IDs are:</p>
+
+    <table class="table table-striped" style="max-width:800px;">
+        <tr>
+            <th>Map</th>
+            <th>Public ID</th>
+            <th>Private ID</th>
+        </tr>
+        <tr>
+            <td>Outer Nayos</td>
+            <td>1523</td>
+            <td>1527</td>
+        </tr>
+        <tr>
+            <td>Mount Balrior</td>
+            <td>1571</td>
+            <td>1562</td>
+        </tr>
+        <tr>
+            <td>Nexus of Eternity</td>
+            <td>1627</td>
+            <td>1629</td>
+        </tr>
+    </table>
+    <p>For more MapIDs, check the <a href="https://api.guildwars2.com/v2/maps?ids=all" target="_blank">official gw2 api <i class="bi bi-box-arrow-up-right"></i></a></p>
+    <p>
+        After the map completes, find the file on your computer. 
+        You can then either process it yourself with <a href="https://github.com/baaron4/GW2-Elite-Insights-Parser" target="_blank">Elite Insights<i class="bi bi-box-arrow-up-right"></i></a>,
+        or upload it straight to <a href="https://dps.report/" target="_blank">https://dps.report<i class="bi bi-box-arrow-up-right"></i></a>.
+    </p>
+</div>
+
+
+@code {
+
+}

@@ -1,0 +1,141 @@
+﻿@page "/gw2/addons"
+<HeadContent>
+    <PageTitle>Addons | Convergence Corp!</PageTitle>
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-chrome-192x192.png" />
+    <link rel="canonical" href="https://convergencecorp.net/gw2/addons" />
+    <meta name="description" content="Convergence Corp!" />
+    <meta property="og:title" content="Addons | Convergence Corp!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://convergencecorp.net/gw2/addons" />
+    <meta property="og:image" content="https://convergencecorp.net/favicon/android-chrome-192x192.png" />
+    <meta property="og:description" content="Convergence Corp! A website for all things Convergences in Guild Wars 2!" />
+    <meta property="og:site_name" content="Convergence Corp!" />
+</HeadContent>
+
+
+
+<div class="d-flex flex-column text-center align-items-center">
+
+    <h1>Addons</h1>
+    <div class="alert theme-danger">
+        WARNING: MODIFYING GUILD WARS 2 THROUGH ANY 3RD PARTY TOOLS IS NOT SUPPORTED BY ARENANET OR NCSOFT.
+        <br />
+        DO NOT CONTACT SUPPORT ABOUT GAME CLIENT ISSUES WHILE USING THESE TOOLS.
+        THERE IS NO HELP OR WARRANTY.
+        <br />
+        THIS IS ENTIRELY AT YOUR OWN RISK AND YOU ASSUME ALL RESPONSIBILITY.
+    </div>
+    <div>
+        There are NO official addons for Guild Wars 2.
+        <br />
+        There are NO required addons for convergences in Guild Wars 2.
+        <br/>
+        There are NO addons made specifically for convergences.
+        <br/>
+        Some addons are more useful than others, and most are built around being used in an addon manager. 
+    </div>
+
+    <h3>Addon Managers:</h3>
+    <p>
+        Most of Guild Wars 2's addons at this point are made to be used with one of these addon managers. 
+    </p>
+    <div class="d-flex flex-wrap gap-5 justify-content-center">
+        <div class="card" style="width:300px;">
+            <h4 class="card-header">BlishHUD</h4>
+            <div class="card-body d-flex flex-column align-items-center">
+                <img src="/images/Brands/BlishHUD/blishhud.png" style="width:128px;" />
+                <p class="card-text">
+                    Guild Wars 2's largest and most powerful addon overlay.
+                </p>
+            </div>
+            <div class="card-body" style="border-top:none;">
+                <a class="btn w-fit" href="https://blishhud.com" target="_blank">Link <i class="bi bi-box-arrow-up-right" /></a>
+            </div>
+        </div>
+        <div class="card" style="width:300px;">
+            <h4 class="card-header">Nexus</h4>
+        
+            <div class="card-body d-flex flex-column align-items-center">
+                <img src="/images/Brands/Raidcore/raidcore.png" style="width:128px;" />
+                <p class="card-text">
+                    Next-gen Addon Manager & Loader for Guild Wars 2.
+                </p>
+            </div>
+
+            <div class="card-body" style="border-top:none;">
+                <a class="btn w-fit" href="https://raidcore.gg/gw2/nexus" target="_blank">Link <i class="bi bi-box-arrow-up-right" /></a>
+            </div>
+        </div>
+    </div>
+
+
+    <h3>Notable Addons:</h3>
+    <p>
+        These are the addons that I find useful for Convergences. These are mostly about in-game visual clarity, performance, and pathing overlays.
+    </p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+        @foreach ((string, string, List<(string, string, string)>) Addon in AddonList)
+        {
+            <div class="card" style="width:300px;">
+                <h4 class="card-header">@Addon.Item1</h4>
+                <div class="card-body">
+                    <p class="card-text">
+                        @Addon.Item2
+                    </p>
+                </div>
+                <div class="card-body d-flex flex-row flex-wrap-reverse gap-2" style="border-top:none;">
+                    @foreach ((string, string, string) link in Addon.Item3)
+                    {
+                        <a class="btn w-fit h-fit" href="@link.Item2" target="_blank">
+                            @if (link.Item3 != string.Empty)
+                            {
+                                <img src="@link.Item3" style="width:20px;" />
+                            }
+
+                            @link.Item1 <i class="bi bi-box-arrow-up-right" />
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    List<(string, string, List<(string, string, string)> links)> AddonList = new List<(string name, string description, List<(string, string, string)> links)>{
+                ("Arcdps", "The most popular DPS meter for Guild Wars 2.", 
+                new List<(string, string, string)> { 
+                    ("Standalone", "https://www.deltaconnected.com/arcdps/", ""),
+                    ("Nexus", "https://raidcore.gg/gw2/addons/arcdps", "/images/Brands/Raidcore/raidcore.png")
+                }),
+                ("DXVK", "Translates DX11 into Vulkan, circumventing issues with DX11 and DXNavi.", 
+                new List<(string, string, string)>{
+                    ("Link", "https://en-forum.guildwars2.com/topic/153463-guide-how-to-easily-improve-fps-and-decrease-stuttering-on-windows-using-dxvk-greatly-helps-amd-gpus/", "")
+                }),
+                ("Pathing", "Robust marker pack support to guide you through map completion, difficult story content, and tedious achievements.",
+                new List<(string, string, string)>
+                {
+                    ("BlishHUD","https://blishhud.com/modules/?module=bh.community.pathing","/images/Brands/BlishHUD/blishhud.png")
+                }),
+                ("TaimiHUD", "A cross-platform Timers, commander's Markers and Pathing addon, leveraging Raidcore Nexus or ArcDPS.",
+                new List<(string, string, string)>
+                {
+                    ("ArcDPS","https://taimihud.com/install-guide/#arcdps",""),
+                    ("Nexus","https://taimihud.com/install-guide/#nexus","/images/Brands/Raidcore/raidcore.png")
+                }),
+                ("UnhideNPCs", "Alters the maximum character limit so that NPCs are never hidden/invisible",
+                new List<(string, string, string)>
+                {
+                    ("Standalone","https://github.com/server-imp/UnhideNPCs",""),
+                    ("Nexus","https://raidcore.gg/gw2/addons/unhide-npcs","/images/Brands/Raidcore/raidcore.png"),
+                    ("ArcDPS","https://github.com/server-imp/UnhideNPCs","")
+                }),
+                ("VfxDenoiser", "Reduces combat visual effects.",
+                new List<(string, string, string)>
+                {
+                    ("Github","https://github.com/HasKha/VfxDenoiserReleases",""),
+                    ("Nexus","https://raidcore.gg/gw2/addons/vfx-denoiser","/images/Brands/Raidcore/raidcore.png")
+                }),
+
+    };
+}

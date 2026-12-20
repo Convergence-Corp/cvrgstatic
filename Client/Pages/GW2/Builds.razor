@@ -1,0 +1,117 @@
+﻿@page "/gw2/builds"
+<HeadContent>
+
+</HeadContent>
+<div class="d-flex flex-column text-center align-items-center">
+    <h1>Builds</h1>
+    <p>
+        Any endgame content in Guild Wars 2 can be better with a good build! Convergences are no different.
+        I'm not going to create a bunch of builds as there are already plenty of websites for them.
+    </p>
+    <h2>Build Sites</h2>
+    <p>Here are some Guild Wars 2 build websites in alphabetical order:</p>
+    <div class="d-flex flex-wrap flex-row gap-5 justify-content-center">
+        @foreach (BuildSite site in Sites)
+        {
+            <div class="card align-items-center" style="width:300px;">
+                <h3 class="card-header w-100">@site.Name</h3>
+                <div class="card-body">
+                    <a class="btn w-fit h-fit" href="@site.Link" target="_blank">@site.Link <i class="bi bi-box-arrow-up-right"></i></a>
+                    <p class="card-text">@site.Info</p>
+                </div>
+            </div>
+        }
+    </div>
+    @code {
+        class BuildSite
+        {
+            public string Name;
+            public string Link;
+            public string Info;
+            public BuildSite(string n, string l, string i)
+            {
+                Name = n;
+                Link = l;
+                Info = i;
+            }
+        }
+        List<BuildSite> Sites = new List<BuildSite>
+        {
+            new BuildSite("Accessibility Wars", "https://aw2.help", "Accessible Builds for the Guild Wars 2 Community."),
+            new BuildSite("Discretize", "https://archive.discretize.eu/builds", "International high-end fractal guild. NOTE: This website has been retired. Info may be outdated."),
+            new BuildSite("Hardstuck", "https://hardstuck.gg", "High-end and LI builds for all game modes."),
+            new BuildSite("MetaBattle", "https://metabattle.com", "A wide variety of builds for all game modes."),
+            new BuildSite("SnowCrows", "https://snowcrows.com", "Optimized Raid, Beginner, LI and Open World Builds.")
+        };
+    }
+
+    <h2>Adjustments for Convergences</h2>
+    <div class="alert theme-info">Note: Most of the items below only benefit Power builds. Therefore, it is recommended to bring a power build to convergences.</div>
+    <table class="table table-striped" style="max-width:800px;">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Inner Nayos</th>
+                <th>Mount Balrior</th>
+                <th>Nexus of Eternity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <a href="https://wiki.guildwars2.com/wiki/Powerful_Potion_of_Demon_Slaying" target="_blank">
+                        <img src="https://render.guildwars2.com/file/7A9EA9E0C702F8BA595973FED3A853646B2E07F8/222720.png" style="width:50px;" />
+                        Powerful Potion of Demon Slaying <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                </td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            <td style="color:red;font-weight:bold">X</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://wiki.guildwars2.com/wiki/Superior_Sigil_of_Demon_Slaying" target="_blank">
+                        <img src="https://render.guildwars2.com/file/991BD2CC63CFE343C5E55D49F657C95E71FD0439/340600.png" style="width:50px;" />
+                        Superior Sigil of Demon Slaying <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                </td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            <td style="color:red;font-weight:bold">X</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://wiki.guildwars2.com/wiki/Relic_of_the_Eagle" target="_blank">
+                        <img src="https://render.guildwars2.com/file/DFF4EB43AD0803F60D105658052321A0BE1AF02C/3592832.png" style="width:50px;" />
+                        Relic of the Eagle <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                </td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            <td style="color:lawngreen;font-weight:bold">O</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://wiki.guildwars2.com/wiki/Superior_Sigil_of_the_Night" target="_blank">
+                        <img src="https://render.guildwars2.com/file/CFDC642093029E790C03381D73C703BDFFA9CDFF/499391.png" style="width:50px;" />
+                        Superior Sigil of Night <i class="bi bi-box-arrow-up-right"></i>
+                    </a>
+                </td>
+                <td style="color:lawngreen;font-weight:bold">O</td>
+                <td style="color:red;font-weight:bold">X</td>
+                <td style="color:lawngreen;font-weight:bold">O</td>
+            </tr>
+            <tr>
+                <td>
+                    <a href="https://wiki.guildwars2.com/wiki/Sigil#Stacking_bonus" target="_blank">
+                        <img src="https://render.guildwars2.com/file/057D6F9E40020AF09E420B09EBDB4FCD9DE37951/866846.png" style="width:50px;" />
+                        Stacking Sigils <i class="bi bi-box-arrow-up-right"></i>  
+                    </a>
+                </td>
+                <td style="color:lawngreen;font-weight:bold">O</td>
+                <td style="color:lawngreen;font-weight:bold">O</td>
+                <td style="color:lawngreen;font-weight:bold">O</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

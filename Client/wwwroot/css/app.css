@@ -110,3 +110,21 @@ footer {
     color:darkorange;
     font-weight:bold;
 }
+
+table{
+}
+    tr:nth-child(odd){
+        background-color:var(--secondary-bg-color);
+    }
+    tr:nth-child(even){
+        background-color:var(--primary-bg-color);
+    }
+    th{
+        text-align:center;
+        background-color:var(--primary-brand-color);
+    }
+    td{
+        text-align:center;
+        padding:5px;
+        vertical-align:middle;
+    }

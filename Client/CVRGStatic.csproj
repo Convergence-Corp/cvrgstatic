@@ -13,10 +13,11 @@
 
   <ItemGroup>
     <Folder Include="Classes\Model\Game\" />
-    <Folder Include="Pages\GW2\Convergences\Janthir\" />
     <Folder Include="Pages\GW2\Convergences\VoE\" />
     <Folder Include="Pages\GW2\Convergences\Soto\" />
     <Folder Include="wwwroot\fonts\" />
+    <Folder Include="wwwroot\images\Brands\Discord\" />
+    <Folder Include="wwwroot\images\ConvergenceCorp\Logos\" />
   </ItemGroup>
 
 </Project>

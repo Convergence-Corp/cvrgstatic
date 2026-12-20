@@ -14,46 +14,12 @@
     <meta property="og:site_name" content="Convergence Corp!" />
 </HeadContent>
 
-<div class="d-flex gap-5 justify-content-evenly w-100" style="background-color:var(--primary-bg-color);">
-    <div>
-        <a href="https://discord.convergencecorp.net">Join the Discord! <img src="https://discord.com/api/guilds/1247627166733172818/widget.png" alt="discord button" /></a>
-        
-    </div>
-    <div class="time">@CurrentTime.ToLocalTime().ToString("dddd, h:mm tt")&nbsp;
-        @if(TimeZoneInfo.Local.IsDaylightSavingTime(DateTime.Now)){
-            <span>@TimeZoneInfo.Local.DaylightName!</span>
-        }
-        else
-        {
-            <span>@TimeZoneInfo.Local.StandardName!</span>
-        }
-    </div>
-</div>
 
-<div>
-    <h2>Public Convergences</h2>
-</div>
 
 
 
 
 
 @code{
-    DateTimeOffset CurrentTime = DateTimeOffset.UtcNow;
 
-    public void TimeElapse()
-    {
-        CurrentTime = DateTimeOffset.UtcNow;
-        InvokeAsync(StateHasChanged);
-    }
-
-    protected override async Task OnInitializedAsync()
-    {
-        while (true)
-        {
-            CurrentTime = DateTime.Now;
-            StateHasChanged();
-            await Task.Delay(1000);
-        }
-    }
 }
